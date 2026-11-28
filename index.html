@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orari i Udhëtimit me Kerr • GSE</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #151f32;
+      --card-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --purple: #8b5cf6;
+      --red: #ef4444;
+      --border: #273549;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #172554, #0f172a);
+      border: 1px solid #2563eb44;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header h1 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    header p {
+      color: #cbd5e1;
+      font-size: 0.88rem;
+    }
+
+    .pill-info {
+      background: #1e3a8a88;
+      border: 1px solid #3b82f655;
+      color: #bfdbfe;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn-green { background: var(--green); color: #052e22; }
+    .btn-green:hover { background: #059669; color: white; }
+    .btn-red { background: #7f1d1d; color: #fecaca; border: 1px solid #ef444455; }
+    .btn-red:hover { background: var(--red); color: white; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: var(--card-2); }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
+
+    select, input[type="text"], input[type="password"], input[type="number"] {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    select:focus, input:focus { border-color: var(--primary); }
+
+    .date-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .t-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+    }
+
+    .t-box.today-box {
+      background: linear-gradient(135deg, #064e3b, #0f172a);
+      border: 1.5px solid #10b98188;
+    }
+
+    .t-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .today-box .t-label { color: #6ee7b7; }
+
+    .t-driver {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-bottom: 4px;
+    }
+
+    .today-box .t-driver {
+      font-size: 1.35rem;
+      color: #34d399;
+    }
+
+    .t-sub {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .s-8 { background: #1d4ed8; color: #dbeafe; }
+    .s-16 { background: #b45309; color: #fef3c7; }
+    .s-008 { background: #6d28d9; color: #ede9fe; }
+    .s-off { background: #334155; color: #94a3b8; }
+    .s-al { background: #047857; color: #d1fae5; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stat-name {
+      font-weight: 800;
+      font-size: 1rem;
+      color: #f8fafc;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+    }
+
+    .stat-line-label { color: var(--muted); }
+    .stat-line-val { font-weight: 700; color: #e2e8f0; }
+
+    .stat-val-green {
+      color: var(--green);
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .stat-val-amber {
+      color: var(--amber);
+      font-size: 1.02rem;
+      font-weight: 800;
+    }
+
+    .stat-total-box {
+      margin-top: 2px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stat-total-num {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #38bdf8;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 9px 11px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th {
+      background: #0b1120;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    tr.active-row { background: #10b9811a; }
+    tr:hover { background: #1e293b88; }
+
+    footer {
+      margin-top: 28px;
+      padding: 12px 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #475569;
+      font-size: 0.78rem;
+    }
+
+    .admin-trigger {
+      background: transparent;
+      border: 1px solid #1e293b;
+      color: #64748b;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .admin-trigger:hover {
+      color: #cbd5e1;
+      border-color: #334155;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .admin-panel {
+      display: none;
+      border: 1.5px solid #3b82f666;
+      background: #111827;
+    }
+    .admin-panel.open { display: block; }
+
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .member-card-edit {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .edit-table input {
+      width: 52px;
+      padding: 5px 3px;
+      text-align: center;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--green);
+      color: #052e22;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+      display: none;
+      z-index: 1100;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>🚗 Orari i Udhëtimit me Kerr</h1>
+      <p id="header-sub">Pasqyra informuese e radhës dhe bilanci mujor</p>
+    </div>
+    <span class="pill-info" id="header-month-pill">Dhjetor 2026</span>
+  </header>
+
+  <!-- PANELI ADMIN (HAPET VETËM ME USER & PASSWORD) -->
+  <div class="card admin-panel" id="admin-panel">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+      <h2>🛠️ Paneli i Administrimit — Ngarko / Fshij Orarin</h2>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-green btn-sm" onclick="addMember()">➕ Shto Person</button>
+        <button class="btn btn-outline btn-sm" onclick="closeAdminPanel()">✕ Mbyll Panelin</button>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+      <div>
+        <label style="display:block; font-size:0.78rem; color:var(--muted); margin-bottom:4px;">Muaji</label>
+        <select id="admin-month" onchange="onAdminMonthYearChange()">
+          <option value="1">Janar</option>
+          <option value="2">Shkurt</option>
+          <option value="3">Mars</option>
+          <option value="4">Prill</option>
+          <option value="5">Maj</option>
+          <option value="6">Qershor</option>
+          <option value="7">Korrik</option>
+          <option value="8">Gusht</option>
+          <option value="9">Shtator</option>
+          <option value="10">Tetor</option>
+          <option value="11">Nëntor</option>
+          <option value="12">Dhjetor</option>
+        </select>
+      </div>
+      <div>
+        <label style="display:block; font-size:0.78rem; color:var(--muted); margin-bottom:4px;">Viti</label>
+        <input type="number" id="admin-year" value="2026" min="2024" max="2035" style="width:100px;" onchange="onAdminMonthYearChange()" />
+      </div>
+      <div style="display:flex; align-items:flex-end;">
+        <button class="btn btn-red btn-sm" onclick="deleteOldSchedule()">🗑️ Shlyej Orarin e Vjetër (Fillo Muaj të Ri)</button>
+      </div>
+    </div>
+
+    <div class="members-grid" id="admin-members-list"></div>
+
+    <p style="font-size:0.82rem; color:var(--muted); margin-bottom:8px;">
+      Shkruaj kodet e ndërrimit: <b>8</b> (08:00-16:00), <b>16</b> (16:00-00:00), <b>00/8</b> (00:00-08:00), <b>OFF</b>, <b>AL</b>:
+    </p>
+
+    <div class="table-wrap edit-table">
+      <table>
+        <thead><tr id="admin-table-head"></tr></thead>
+        <tbody id="admin-table-body"></tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-green" onclick="saveAndPublish()">💾 Ruaj & Publiko Orarin</button>
+    </div>
+  </div>
+
+  <!-- PASQYRA INFORMUESE PËR KOLEGËT -->
+  <div class="card">
+    <h2>📅 Zgjidh Datën për Pasqyrën e Udhëtimit</h2>
+    <div class="date-bar">
+      <select id="day-select" onchange="renderPublicView()"></select>
+      <button class="btn btn-outline btn-sm" onclick="stepDay(-1)">◀ Para</button>
+      <button class="btn btn-outline btn-sm" onclick="stepDay(1)">Pas ▶</button>
+    </div>
+
+    <div class="timeline-grid" id="timeline-container"></div>
+    <div id="day-members-detail"></div>
+  </div>
+
+  <!-- BILANCI: SA HERË ME RADHË, SA HERË VETËM DHE TOTALI -->
+  <div class="card">
+    <h2>📊 Bilanci i Kerrit (Me radhë • Vetëm • Totali)</h2>
+    <p style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">
+      * <b>Me radhë</b> numërohet kur janë 2 ose më shumë persona bashkë. <b>Vetëm</b> numërohet kur 1 person është vetëm në ndërrim (nuk i shpenzohet radha). <b>Totali</b> është shuma e të dyjave.
+    </p>
+    <div class="stats-grid" id="stats-grid"></div>
+  </div>
+
+  <!-- TABELA E PLOTË E MUAJIT -->
+  <div class="card">
+    <h2>📋 Tabela Mujore e Udhëtimit</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr id="public-table-head"></tr></thead>
+        <tbody id="public-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>
+    <span>GSE Ramp • Pasqyrë e përbashkët e udhëtimit</span>
+    <button class="admin-trigger" onclick="openLoginModal()">🔒 Hape Panelin</button>
+  </footer>
+
+  <!-- MODAL PËR LOGIN -->
+  <div class="modal-backdrop" id="login-modal">
+    <div class="modal-box">
+      <h3 style="margin-bottom:6px;">🔐 Qasje në Panel</h3>
+      <p style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">
+        Shkruaj emrin dhe fjalëkalimin për të menaxhuar orarin.
+      </p>
+      <div style="margin-bottom:10px;">
+        <label style="display:block; font-size:0.8rem; color:var(--muted); margin-bottom:4px;">Emri (User)</label>
+        <input type="text" id="login-user" style="width:100%;" placeholder="Shkruaj emrin..." />
+      </div>
+      <div style="margin-bottom:14px;">
+        <label style="display:block; font-size:0.8rem; color:var(--muted); margin-bottom:4px;">Fjalëkalimi (Password)</label>
+        <input type="password" id="login-pass" style="width:100%;" placeholder="••••" onkeydown="if(event.key==='Enter') checkLogin()" />
+      </div>
+      <div id="login-error" style="color:#f87171; font-size:0.82rem; margin-bottom:10px; display:none;">
+        ❌ Emri ose fjalëkalimi është i pasaktë!
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button class="btn btn-outline btn-sm" onclick="closeLoginModal()">Anulo</button>
+        <button class="btn btn-sm" onclick="checkLogin()">Hyr në Panel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">✅ U ruajt me sukses!</div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+    // Kredencialet e panelit (ndryshoji sipas dëshirës)
+    const ADMIN_USER = "herolind";
+    const ADMIN_PASS = "1234";
+
+    // Konfigurimi yt i Firebase
+    const firebaseConfig = {
+      apiKey: "AIzaSyBh_7BwfNbKbscPSW1ZN9Y_UvAntsjl9Wg",
+      authDomain: "herolind-6ca5f.firebaseapp.com",
+      databaseURL: "https://herolind-6ca5f-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "herolind-6ca5f",
+      storageBucket: "herolind-6ca5f.firebasestorage.app",
+      messagingSenderId: "893085364638",
+      appId: "1:893085364638:web:2db59e6ec72ad7e7c1a68f",
+      measurementId: "G-G5VFJ2F7Y0"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    try { getAnalytics(app); } catch (e) {}
+    const db = getFirestore(app);
+
+    const MONTH_NAMES = ["", "Janar", "Shkurt", "Mars", "Prill", "Maj", "Qershor", "Korrik", "Gusht", "Shtator", "Tetor", "Nëntor", "Dhjetor"];
+    const SHORT_DAYS = ["D", "H", "M", "M", "E", "P", "SH"];
+
+    let state = {
+      month: 12,
+      year: 2026,
+      members: [
+        { name: "Herolind Smajli", shifts: ["8*","16","OFF","OFF","00/8","16","16","16","AL","OFF","AL","AL","AL","AL","AL","OFF","00/8","00/8","OFF","16","16","16","16*","OFF","00/8","OFF","OFF","8*","8","8","16*"] },
+        { name: "Arjan Ademi",     shifts: ["OFF","8","16*","16","16","OFF","00/8","OFF","00/8","8*","16","OFF","00/8","00/8","OFF","8*","16","16","16","OFF","00/8","OFF","8","16","16*","16","OFF","00/8","OFF","8*","16"] },
+        { name: "Arianit Sopi",    shifts: ["8","16*","OFF","16","OFF","16*","16","16","16","16*","OFF","8*","8","8","OFF","16","16*","16","16","OFF","00/8","OFF","8*","OFF","00/8","OFF","8","16*","16","16","OFF"] },
+        { name: "Leutrim Caraku",  shifts: ["00/8","OFF","8","8","8*","16","OFF","00/8","OFF","00/8","8*","8","16","16*","16","OFF","OFF","8","16*","16","16","OFF","00/8","OFF","8*","16","16","16","OFF","00/8","OFF"] }
+      ]
+    };
+
+    function getDaysInMonth(m, y) { return new Date(y, m, 0).getDate(); }
+    function getWeekDay(d, m, y) { return SHORT_DAYS[new Date(y, m - 1, d).getDay()]; }
+
+    function syncShiftsLength() {
+      const days = getDaysInMonth(state.month, state.year);
+      state.members.forEach(m => {
+        if (!Array.isArray(m.shifts)) m.shifts = [];
+        while (m.shifts.length < days) m.shifts.push("OFF");
+        if (m.shifts.length > days) m.shifts = m.shifts.slice(0, days);
+      });
+    }
+
+    async function loadData() {
+      try {
+        const snap = await getDoc(doc(db, "gse_orari", "aktiv"));
+        if (snap.exists() && snap.data().members) {
+          state = snap.data();
+          syncShiftsLength();
+          localStorage.setItem("gse_equal_carpool_v1", JSON.stringify(state));
+          return;
+        }
+      } catch (e) {
+        console.warn("Firestore lexohet nga cache/lokal:", e);
+      }
+
+      try {
+        const local = localStorage.getItem("gse_equal_carpool_v1");
+        if (local) {
+          const parsed = JSON.parse(local);
+          if (parsed && Array.isArray(parsed.members) && parsed.members.length > 0) {
+            state = parsed;
+            syncShiftsLength();
+          }
+        }
+      } catch (e) { console.error(e); }
+    }
+
+    async function persistData() {
+      syncShiftsLength();
+      localStorage.setItem("gse_equal_carpool_v1", JSON.stringify(state));
+      await setDoc(doc(db, "gse_orari", "aktiv"), state);
+    }
+
+    function normalizeShift(raw) {
+      if (!raw) return "OFF";
+      const c = String(raw).replace("*", "").trim().toUpperCase();
+      if (c === "8" || c === "08") return "8";
+      if (c === "16") return "16";
+      if (c === "00/8" || c === "00") return "00/8";
+      if (c === "AL") return "AL";
+      return "OFF";
+    }
+
+    function shiftName(raw) {
+      const s = normalizeShift(raw);
+      if (s === "8") return "08:00–16:00";
+      if (s === "16") return "16:00–00:00";
+      if (s === "00/8") return "00:00–08:00";
+      if (s === "AL") return "Pushim Vjetor";
+      return "Pushim Javor";
+    }
+
+    function shiftClass(raw) {
+      const s = normalizeShift(raw);
+      if (s === "8") return "s-8";
+      if (s === "16") return "s-16";
+      if (s === "00/8") return "s-008";
+      if (s === "AL") return "s-al";
+      return "s-off";
+    }
+
+    function calculateEqualSchedule() {
+      syncShiftsLength();
+      const days = getDaysInMonth(state.month, state.year);
+      const n = state.members.length;
+      const turnsCount = Array(n).fill(0);
+      const soloCount = Array(n).fill(0);
+      const plan = [];
+
+      let tieBreaker = 0;
+
+      for (let d = 0; d < days; d++) {
+        const membersStatus = state.members.map((m, idx) => {
+          const raw = m.shifts[d] || "OFF";
+          const shift = normalizeShift(raw);
+          const working = (shift === "8" || shift === "16" || shift === "00/8");
+          return { idx, name: m.name.trim() || `Personi ${idx + 1}`, raw, shift, working };
+        });
+
+        const groups = {};
+        membersStatus.filter(m => m.working).forEach(m => {
+          if (!groups[m.shift]) groups[m.shift] = [];
+          groups[m.shift].push(m);
+        });
+
+        const shiftResults = [];
+
+        Object.keys(groups).forEach(shift => {
+          const group = groups[shift];
+          if (group.length >= 2) {
+            let best = group[0];
+            let bestScore = turnsCount[best.idx];
+
+            for (let i = 1; i < group.length; i++) {
+              const cand = group[i];
+              const candScore = turnsCount[cand.idx];
+              if (candScore < bestScore) {
+                best = cand;
+                bestScore = candScore;
+              } else if (candScore === bestScore) {
+                const distBest = (best.idx - tieBreaker + n) % n;
+                const distCand = (cand.idx - tieBreaker + n) % n;
+                if (distCand < distBest) {
+                  best = cand;
+                }
+              }
+            }
+
+            turnsCount[best.idx]++;
+            tieBreaker = (best.idx + 1) % n;
+
+            shiftResults.push({
+              shift,
+              counted: true,
+              driverIdx: best.idx,
+              driverName: best.name,
+              passengers: group.filter(m => m.idx !== best.idx).map(m => m.name),
+              totalInCar: group.length,
+              driverTurnNumber: turnsCount[best.idx]
+            });
+          } else {
+            const solo = group[0];
+            soloCount[solo.idx]++;
+            shiftResults.push({
+              shift,
+              counted: false,
+              driverIdx: solo.idx,
+              driverName: solo.name,
+              passengers: [],
+              totalInCar: 1,
+              driverTurnNumber: null
+            });
+          }
+        });
+
+        plan.push({
+          day: d + 1,
+          weekDay: getWeekDay(d + 1, state.month, state.year),
+          membersStatus,
+          shiftResults,
+          cumulativeTurns: [...turnsCount],
+          cumulativeSolo: [...soloCount]
+        });
+      }
+
+      return { plan, totalTurns: turnsCount, totalSolo: soloCount };
+    }
+
+    function formatDaySummary(dayObj) {
+      if (!dayObj) return `<div class="t-driver" style="color:var(--muted);">—</div><div class="t-sub">Jashtë muajit</div>`;
+      if (dayObj.shiftResults.length === 0) {
+        return `<div class="t-driver" style="color:#fbbf24;">Pushim</div><div class="t-sub">Askush në punë</div>`;
+      }
+      return dayObj.shiftResults.map(r => {
+        if (r.counted) {
+          return `
+            <div style="margin-bottom:6px;">
+              <div class="t-driver">🚗 ${r.driverName} <span class="badge ${shiftClass(r.shift)}">${r.shift}</span></div>
+              <div class="t-sub">Vetë i ${r.totalInCar}-ti (me ${r.passengers.join(", ")}) • <b>Radha #${r.driverTurnNumber}</b></div>
+            </div>
+          `;
+        } else {
+          return `
+            <div style="margin-bottom:6px;">
+              <div class="t-driver" style="font-size:1.02rem; color:#cbd5e1;">👤 ${r.driverName} (Vetëm) <span class="badge ${shiftClass(r.shift)}">${r.shift}</span></div>
+              <div class="t-sub" style="color:#94a3b8;">Shkon vetë — nuk i numërohet radhë</div>
+            </div>
+          `;
+        }
+      }).join("");
+    }
+
+    function renderPublicView() {
+      const days = getDaysInMonth(state.month, state.year);
+      const selectedDay = Math.min(days, Math.max(1, parseInt(document.getElementById("day-select").value, 10) || 1));
+      const { plan, totalTurns, totalSolo } = calculateEqualSchedule();
+
+      const prevObj = selectedDay > 1 ? plan[selectedDay - 2] : null;
+      const currObj = plan[selectedDay - 1];
+      const nextObj = selectedDay < days ? plan[selectedDay] : null;
+      const mName = `${MONTH_NAMES[state.month]} ${state.year}`;
+
+      document.getElementById("timeline-container").innerHTML = `
+        <div class="t-box">
+          <div class="t-label">◀ Dita e Kaluar (${prevObj ? `Data ${prevObj.day}` : "—"})</div>
+          ${formatDaySummary(prevObj)}
+        </div>
+        <div class="t-box today-box">
+          <div class="t-label">📍 Data e Zgjedhur: ${currObj.day} ${mName} (${currObj.weekDay})</div>
+          ${formatDaySummary(currObj)}
+        </div>
+        <div class="t-box">
+          <div class="t-label">Dita Tjetër (${nextObj ? `Data ${nextObj.day}` : "—"}) ▶</div>
+          ${formatDaySummary(nextObj)}
+        </div>
+      `;
+
+      document.getElementById("day-members-detail").innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          ${currObj.membersStatus.map(m => `
+            <div style="background:var(--bg); border:1px solid var(--border); padding:8px 12px; border-radius:10px; font-size:0.86rem;">
+              <b>${m.name}:</b> <span class="badge ${shiftClass(m.raw)}">${m.raw}</span> <span style="color:var(--muted);">(${shiftName(m.raw)})</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      document.getElementById("stats-grid").innerHTML = state.members.map((m, idx) => {
+        const turnsUpToDate = currObj.cumulativeTurns[idx];
+        const turnsEnd = totalTurns[idx];
+        const soloUpToDate = currObj.cumulativeSolo[idx];
+        const soloEnd = totalSolo[idx];
+        const totalEnd = turnsEnd + soloEnd;
+
+        return `
+          <div class="stat-card">
+            <div class="stat-name">${m.name}</div>
+
+            <div class="stat-line">
+              <span class="stat-line-label">🚗 Me radhë (bashkë):</span>
+              <span class="stat-line-val">
+                <span class="stat-val-green">${turnsUpToDate}</span> / ${turnsEnd} herë
+              </span>
+            </div>
+
+            <div class="stat-line">
+              <span class="stat-line-label">👤 Vetëm (pa radhë):</span>
+              <span class="stat-line-val">
+                <span class="stat-val-amber">${soloUpToDate}</span> / ${soloEnd} herë
+              </span>
+            </div>
+
+            <div class="stat-total-box">
+              <span style="font-size:0.84rem; font-weight:700; color:#cbd5e1;">📊 Total në fund:</span>
+              <span class="stat-total-num">${totalEnd} <span style="font-size:0.8rem; font-weight:500; color:var(--muted);">herë</span></span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("public-table-head").innerHTML = `
+        <th>Data</th>
+        ${state.members.map(m => `<th>${m.name.split(" ")[0] || m.name}</th>`).join("")}
+        <th>🚗 Kush e merr kerrin (i numërohet radhë)</th>
+      `;
+
+      document.getElementById("public-table-body").innerHTML = plan.map(row => {
+        const resHtml = row.shiftResults.length === 0
+          ? `<span style="color:var(--muted);">Pushim</span>`
+          : row.shiftResults.map(r => r.counted
+              ? `<b style="color:#34d399;">${r.driverName}</b> <span style="font-size:0.78rem; color:#cbd5e1;">(Radha #${r.driverTurnNumber} • ${r.totalInCar} veta)</span> <span class="badge ${shiftClass(r.shift)}">${r.shift}</span>`
+              : `<span style="color:#fbbf24;">${r.driverName} (vetëm — pa radhë)</span> <span class="badge ${shiftClass(r.shift)}">${r.shift}</span>`
+            ).join(" &nbsp;|&nbsp; ");
+
+        return `
+          <tr class="${row.day === selectedDay ? 'active-row' : ''}">
+            <td><b>${row.day}</b> <span style="color:var(--muted);">(${row.weekDay})</span></td>
+            ${row.membersStatus.map(m => `<td><span class="badge ${shiftClass(m.raw)}">${m.raw}</span></td>`).join("")}
+            <td>${resHtml}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderAdminPanel() {
+      document.getElementById("admin-month").value = state.month;
+      document.getElementById("admin-year").value = state.year;
+
+      document.getElementById("admin-members-list").innerHTML = state.members.map((m, idx) => `
+        <div class="member-card-edit">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; font-size:0.78rem; color:var(--muted);">
+            <span>Personi ${idx + 1}</span>
+            ${state.members.length > 2 ? `<button class="btn btn-red btn-sm" onclick="removeMember(${idx})">✕</button>` : ""}
+          </div>
+          <input type="text" value="${m.name}" style="width:100%;" onchange="renameMember(${idx}, this.value)" />
+        </div>
+      `).join("");
+
+      const days = getDaysInMonth(state.month, state.year);
+      let head = `<th>Personi</th>`;
+      for (let d = 1; d <= days; d++) {
+        head += `<th>${d}<br><span style="font-size:0.68rem; font-weight:400;">${getWeekDay(d, state.month, state.year)}</span></th>`;
+      }
+      document.getElementById("admin-table-head").innerHTML = head;
+
+      document.getElementById("admin-table-body").innerHTML = state.members.map((m, mIdx) => {
+        const cells = m.shifts.slice(0, days).map((val, dIdx) => `
+          <td><input type="text" data-midx="${mIdx}" data-day="${dIdx}" value="${val}" /></td>
+        `).join("");
+        return `<tr><td><b>${m.name}</b></td>${cells}</tr>`;
+      }).join("");
+    }
+
+    function populateDays() {
+      const days = getDaysInMonth(state.month, state.year);
+      const sel = document.getElementById("day-select");
+      const prev = Math.min(days, parseInt(sel.value, 10) || 1);
+      sel.innerHTML = "";
+      for (let d = 1; d <= days; d++) {
+        const opt = document.createElement("option");
+        opt.value = d;
+        opt.textContent = `Data ${d} ${MONTH_NAMES[state.month]} ${state.year} (${getWeekDay(d, state.month, state.year)})`;
+        sel.appendChild(opt);
+      }
+      sel.value = prev;
+    }
+
+    function refreshAll() {
+      document.getElementById("header-month-pill").textContent = `${MONTH_NAMES[state.month]} ${state.year}`;
+      populateDays();
+      renderPublicView();
+      renderAdminPanel();
+    }
+
+    window.stepDay = (delta) => {
+      const days = getDaysInMonth(state.month, state.year);
+      const sel = document.getElementById("day-select");
+      let v = (parseInt(sel.value, 10) || 1) + delta;
+      if (v < 1) v = days;
+      if (v > days) v = 1;
+      sel.value = v;
+      renderPublicView();
+    };
+
+    window.renderPublicView = renderPublicView;
+
+    window.openLoginModal = () => {
+      document.getElementById("login-error").style.display = "none";
+      document.getElementById("login-user").value = "";
+      document.getElementById("login-pass").value = "";
+      document.getElementById("login-modal").classList.add("open");
+    };
+
+    window.closeLoginModal = () => {
+      document.getElementById("login-modal").classList.remove("open");
+    };
+
+    window.checkLogin = () => {
+      const u = document.getElementById("login-user").value.trim().toLowerCase();
+      const p = document.getElementById("login-pass").value.trim();
+      if (u === ADMIN_USER.toLowerCase() && p === ADMIN_PASS) {
+        closeLoginModal();
+        document.getElementById("admin-panel").classList.add("open");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        document.getElementById("login-error").style.display = "block";
+      }
+    };
+
+    window.closeAdminPanel = () => {
+      document.getElementById("admin-panel").classList.remove("open");
+    };
+
+    window.addMember = () => {
+      const days = getDaysInMonth(state.month, state.year);
+      state.members.push({ name: `Personi ${state.members.length + 1}`, shifts: Array(days).fill("OFF") });
+      renderAdminPanel();
+    };
+
+    window.removeMember = (idx) => {
+      if (state.members.length <= 2) return;
+      state.members.splice(idx, 1);
+      renderAdminPanel();
+    };
+
+    window.renameMember = (idx, val) => {
+      state.members[idx].name = val.trim() || `Personi ${idx + 1}`;
+      renderAdminPanel();
+    };
+
+    window.onAdminMonthYearChange = () => {
+      state.month = parseInt(document.getElementById("admin-month").value, 10);
+      state.year = parseInt(document.getElementById("admin-year").value, 10) || 2026;
+      syncShiftsLength();
+      renderAdminPanel();
+    };
+
+    window.deleteOldSchedule = () => {
+      const days = getDaysInMonth(state.month, state.year);
+      state.members.forEach(m => { m.shifts = Array(days).fill("OFF"); });
+      renderAdminPanel();
+      showToast("🗑️ Orari i vjetër u fshi! Shkruaj orarin e ri dhe kliko Ruaj.");
+    };
+
+    window.saveAndPublish = async () => {
+      state.month = parseInt(document.getElementById("admin-month").value, 10);
+      state.year = parseInt(document.getElementById("admin-year").value, 10) || 2026;
+      document.querySelectorAll("#admin-table-body input").forEach(inp => {
+        const mIdx = parseInt(inp.getAttribute("data-midx"), 10);
+        const day = parseInt(inp.getAttribute("data-day"), 10);
+        if (state.members[mIdx]) {
+          state.members[mIdx].shifts[day] = inp.value.trim().toUpperCase() || "OFF";
+        }
+      });
+      await persistData();
+      refreshAll();
+      showToast("✅ Orari i ri u ruajt dhe u publikua në Firestore!");
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 3200);
+    }
+
+    (async () => {
+      await loadData();
+      refreshAll();
+    })();
+  </script>
+</body>
+</html>
